@@ -1,11 +1,9 @@
 import asyncio
-from pathlib import Path
 import pytest
 
 
 def test_corpus_has_real_multicli_tasks():
-    assert Path('benchmark/corpus.py').is_file(), 'multi-CLI corpus missing'
-    from benchmark.corpus import TASKS
+    from tests.support.multicli import TASKS
     assert len(TASKS) >= 12
     assert {t.cli for t in TASKS} >= {'git','sqlite','rg'}
     assert len({t.id for t in TASKS}) == len(TASKS)
@@ -13,8 +11,7 @@ def test_corpus_has_real_multicli_tasks():
 
 @pytest.mark.parametrize('index',range(12))
 def test_reference_solution_passes_independent_verifier(tmp_path,index):
-    assert Path('benchmark/corpus.py').is_file(), 'multi-CLI corpus missing'
-    from benchmark.corpus import TASKS, prepare, registrations, verify
+    from tests.support.multicli import TASKS, prepare, registrations, verify
     from cli2mcp.service import ExecutionService
     task=TASKS[index]
     prepare(task,tmp_path)

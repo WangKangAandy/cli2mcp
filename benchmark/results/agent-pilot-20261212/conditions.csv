@@ -1,3 +1,0 @@
-arm,tasks,runs,mean_success,mean_state_success,mean_input_tokens,mean_cached_input_tokens,mean_uncached_input_tokens,mean_output_tokens,mean_elapsed_ms,mean_execution_calls,mean_model_visible_mcp_calls,mean_resource_reads,mean_client_tool_errors,mean_cli_error_calls,mean_approval_failures,success_ci95
-per_cli_both,3,3,1.0,1.0,178979,148394.66666666666,30584.333333333332,383.3333333333333,52367.422999998475,3,3.6666666666666665,0.3333333333333333,0,0,0,"[1.0, 1.0]"
-per_cli_none,3,3,1.0,1.0,181819,160853.33333333334,20965.666666666668,438,62990.52540000412,3.6666666666666665,3.6666666666666665,0,0,0.3333333333333333,0,"[1.0, 1.0]"

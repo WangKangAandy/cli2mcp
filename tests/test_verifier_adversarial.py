@@ -1,6 +1,6 @@
 import asyncio,json
 from pathlib import Path
-from benchmark.corpus import TASKS,prepare,registrations,verify,git
+from tests.support.multicli import TASKS,prepare,registrations,verify,git
 from cli2mcp.service import ExecutionService
 
 

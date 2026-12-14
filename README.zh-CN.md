@@ -26,12 +26,12 @@ CLI2MCP 将已有的非交互式命令行程序提供给 MCP 客户端。一个�
 **《向已连接的智能体发布远程 CLI 能力：通过 MCP 绑定可执行程序与用法文档》**  
 Wang Kang，独立研究者，中国合肥。
 
-[中文 PDF](artifacts/submission-20261214/paper.zh-CN.pdf) · [中文 Word](artifacts/submission-20261214/paper.zh-CN.docx) · [中文全文](docs/paper/manuscript.zh-CN.md) · [英文 PDF](artifacts/submission-20261214/paper.pdf) · [英文 Word](artifacts/submission-20261214/paper.docx) · [英文论文固定版本](https://github.com/WangKangAandy/cli2mcp/tree/paper-review-2026-12-14)
+[中文 PDF](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.zh-CN.pdf) · [中文 Word](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.zh-CN.docx) · [中文全文](docs/paper/manuscript.zh-CN.md) · [英文 PDF](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.pdf) · [英文 Word](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.docx) · [英文论文固定版本](https://github.com/WangKangAandy/cli2mcp/tree/paper-review-2026-12-14)
 
-实验协议与逐次记录见[实验索引](benchmark/README.md)。在仓库根目录运行 `python -m benchmark.verify_paper_package` 即可核对材料，无需模型账号或私有数据。生命周期、受控调用与 HTTP 文档交付是三项不同研究，不合并统计。原始模型事件和企业记录不随仓库分发。
+完整实验驱动、逐次记录和复现说明保存在[论文发行页](https://github.com/WangKangAandy/cli2mcp/releases/tag/bilingual-2026-12-14)。下载 **Source code (zip)**，解压后在快照根目录运行 `python -m benchmark.verify_paper_package`。主分支仅保留[本地传输基准](benchmark/README.md)。
 
 ## 许可
 
 CLI2MCP 按 [PolyForm Noncommercial License 1.0.0](LICENSE) 提供，可用于非商业研究和实验。如拟将软件用于商业用途、商业分发或集成到商业产品及服务中，且用途超出该许可证的授权范围，须另行取得版权人 Wang Kang 的商业授权：<wangkang_andy@163.com>。
 
-具体许可范围以许可证原文为准。再分发软件时须保留[必要声明](NOTICE)。第三方材料沿用各自的许可，例如 [DuckDB Skill 的许可声明](benchmark/publication/duckdb-convert/LICENSE)。
+具体许可范围以许可证原文为准。再分发软件时须保留[必要声明](NOTICE)。第三方材料沿用各自的许可。

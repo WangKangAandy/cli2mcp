@@ -1,9 +1,0 @@
-{
-  "create": {
-    "command": "create",
-    "flag": "--name"
-  },
-  "list": {
-    "command": "list"
-  }
-}

@@ -14,7 +14,7 @@ def main():
     zh=parser.parse_args().zh
     suffix='.zh-CN' if zh else ''
     paper=root/f'docs/paper/manuscript{suffix}.md'
-    out=root/'artifacts/submission-20261214';out.mkdir(exist_ok=True,parents=True)
+    out=root/'dist/paper';out.mkdir(exist_ok=True,parents=True)
     title=yaml.safe_load(paper.read_text(encoding='utf8').split('---',2)[1])['title']
     s=pypandoc.convert_file(str(paper),'typst',extra_args=['--wrap=none']).replace('\r','')
     widths=iter(['columns: (47%, 25%, 28%)','columns: (29%, 13%, 18%, 20%, 20%)','columns: (26%, 17%, 19%, 17%, 21%)'])

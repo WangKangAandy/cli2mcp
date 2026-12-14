@@ -1,0 +1,7 @@
+schema_version: 1
+clis:
+- name: rg
+  command: rg
+  cwd: workspace
+  skill:
+    product: skill.md

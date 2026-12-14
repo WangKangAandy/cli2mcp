@@ -1,0 +1,35 @@
+schema_version: 1
+
+server:
+  name: cli2mcp-public-cli-demo
+  version: 0.1.0
+  transport: streamable-http
+  host: 127.0.0.1
+  port: 8766
+  endpoint: /mcp
+  stateless_http: true
+
+# This example uses locally installed public CLIs. It does not configure or
+# manage their credentials. Replace command paths or omit entries as needed.
+clis:
+  - name: gh
+    command: gh
+    cwd: .
+    timeout_seconds: 30
+    skill:
+      product: ../skills/gh/SKILL.md
+
+  - name: git
+    command: git
+    cwd: .
+    timeout_seconds: 30
+    skill:
+      product: ../skills/git/SKILL.md
+
+  - name: python-cli
+    tool_name: python-cli
+    command: python
+    cwd: .
+    timeout_seconds: 30
+    skill:
+      product: ../skills/python/SKILL.md

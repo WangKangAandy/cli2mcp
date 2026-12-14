@@ -1,0 +1,52 @@
+{
+  "wheel": "cli2mcp-0.1.1-py3-none-any.whl",
+  "sha256": "426329195f9650ab2c4b97cd0044f1183496c373428e4e3998b2ea7122c6a337",
+  "cases": [
+    {
+      "tool": "invalid",
+      "args": [],
+      "isError": true,
+      "exit_code": null,
+      "error_type": "spawn_error",
+      "nonempty_stderr": true
+    },
+    {
+      "tool": "invalid",
+      "args": [],
+      "isError": true,
+      "exit_code": null,
+      "error_type": "spawn_error",
+      "nonempty_stderr": true
+    },
+    {
+      "tool": "invalid",
+      "args": [],
+      "isError": true,
+      "exit_code": null,
+      "error_type": "spawn_error",
+      "nonempty_stderr": true
+    },
+    {
+      "tool": "python",
+      "args": [
+        "-c",
+        "raise SystemExit(1)"
+      ],
+      "isError": true,
+      "exit_code": 1,
+      "error_type": null,
+      "nonempty_stderr": false
+    },
+    {
+      "tool": "python",
+      "args": [
+        "-c",
+        "pass"
+      ],
+      "isError": false,
+      "exit_code": 0,
+      "error_type": null,
+      "nonempty_stderr": false
+    }
+  ]
+}

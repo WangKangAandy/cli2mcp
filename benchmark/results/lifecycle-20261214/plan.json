@@ -1,0 +1,61 @@
+{
+  "blocks": [
+    [
+      "static",
+      "dynamic"
+    ],
+    [
+      "dynamic",
+      "static"
+    ],
+    [
+      "dynamic",
+      "static"
+    ],
+    [
+      "dynamic",
+      "static"
+    ],
+    [
+      "static",
+      "dynamic"
+    ],
+    [
+      "static",
+      "dynamic"
+    ]
+  ],
+  "versions": {
+    "1.7.1": [
+      "71c2ab509a8628dbbad4bc7b3f98a64aa90d3297",
+      "7451fbbf37feffb9bf262bd97c54f0da558c63f0748e64152dd87b0a07b6d6ab",
+      "add9e9e77e47eda850a04a076e76761ea280f47daee2ac535e54d26ffce15939"
+    ],
+    "1.8.1": [
+      "4467af7068b1bcd7f882defff6e7ea674c5357f4",
+      "23cb60a1354eed6bcc8d9b9735e8c7b388cd1fdcb75726b93bc299ef22dd9334",
+      "8d8885652b071a412749c366eb960dd54e76ab3232a98826a14e9a44083df716"
+    ]
+  },
+  "deadline_metric": "after empty endpoints and two clients initialized: URL delivery to verified output at B, includes relisting and document read, excludes subsequent version check",
+  "human_actions_measured": false,
+  "human_time_measured": false,
+  "retrieval": "identical pre-staged URL bytes; no external download latency",
+  "driver_sha256": "f29d8d5b6a10b2a08b6dcb75c93ee0d2a9d4c26aef80b9dcd58216b4d8cefd37",
+  "python": "3.12.10",
+  "mcp": "1.30.0",
+  "cli2mcp_sources": {
+    "__init__.py": "797b007d9c5786f1cffbd663b41a09e994d5de6cba59a8a88dd72c25d2bcdc32",
+    "__main__.py": "a67c172046323b0efcafe92cb83abc266d5dd4bc931d9312cde1b7bed50643db",
+    "app.py": "ad6c0361ae09d9ce0416606f5950f01f1360d3e5dd0fe1b6aeca182061a50e2a",
+    "binding_http.py": "a445ba9b48cc36f19e123a79b7db78051c2567a4a8f60ba7b1f496f178bfe502",
+    "binding_init.py": "53645efc631b6ed87158d0606349f7cc6b3d59b7cc3e8f78862e9bac6a6a3962",
+    "bindings.py": "4e81e6d2e21cc3c11ed761f2985fd9aeb5460f1afa66993c59eb3f68f7e12461",
+    "config.py": "8a93f3380ac77668c7567ae4b801d3da8771d9eda99c65a2cf00452cbe5c1cf9",
+    "runner.py": "b4faa74bf887a844bcc7196cca4d142b639e804b2b0f6f17fd03fe977b2b5559",
+    "server.py": "15e26faaf5798d173c4f5263df25c3d4cdc77ab0dc81d11ee0b846d34099943b",
+    "service.py": "ac99f2cb9132793d899c16b614cf2b13460c6cac5fefa016233097d60afff52c",
+    "skills.py": "20724bedd9a5b58a920d28889aa002e94970b5cc2f714803524c7b46b633d5ed",
+    "windows_launcher.py": "eb2ac42e91771cbdf927026b5a5a21841c13f1da383560e23412f445ab86298a"
+  }
+}

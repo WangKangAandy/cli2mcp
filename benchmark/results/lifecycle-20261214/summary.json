@@ -1,0 +1,80 @@
+{
+  "denominator": 12,
+  "unit": "scripted lifecycle on one Windows loopback host",
+  "arms": {
+    "static": {
+      "n": 6,
+      "successful": 6,
+      "counts_total": {
+        "server_restarts": 18,
+        "yaml_replacements": 18,
+        "owner_posts": 0,
+        "proposal_calls": 0,
+        "client_config_edits": 0,
+        "explicit_client_reinitializations": 0
+      },
+      "human_actions": null,
+      "timing_successful_only_ms": {
+        "first": {
+          "median": 1831.275,
+          "min": 1747.06,
+          "max": 2004.07
+        },
+        "reject": {
+          "median": 170.155,
+          "min": 164.33,
+          "max": 185.62
+        },
+        "update": {
+          "median": 1845.3400000000001,
+          "min": 1809.61,
+          "max": 2051.02
+        }
+      }
+    },
+    "dynamic": {
+      "n": 6,
+      "successful": 6,
+      "counts_total": {
+        "server_restarts": 0,
+        "yaml_replacements": 0,
+        "owner_posts": 42,
+        "proposal_calls": 18,
+        "client_config_edits": 0,
+        "explicit_client_reinitializations": 0
+      },
+      "human_actions": null,
+      "timing_successful_only_ms": {
+        "first": {
+          "median": 1229.6599999999999,
+          "min": 1189.49,
+          "max": 1291.95
+        },
+        "reject": {
+          "median": 220.01999999999998,
+          "min": 205.92,
+          "max": 254.68
+        },
+        "update": {
+          "median": 1169.44,
+          "min": 1152.07,
+          "max": 1247.49
+        }
+      }
+    }
+  },
+  "paired_dynamic_minus_static_ms": {
+    "first": {
+      "pairs": 6,
+      "median": -595.4850000000001
+    },
+    "reject": {
+      "pairs": 6,
+      "median": 55.50999999999999
+    },
+    "update": {
+      "pairs": 6,
+      "median": -665.55
+    }
+  }
+}

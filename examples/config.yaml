@@ -1,0 +1,23 @@
+schema_version: 1
+
+server:
+  name: cli2mcp-demo
+  version: 0.1.0
+  transport: streamable-http
+  host: 127.0.0.1
+  port: 8765
+  endpoint: /mcp
+  stateless_http: true
+
+clis:
+  - name: fakecli
+    tool_name: fakecli
+    command: python
+    prefix_args:
+      - examples/fakecli.py
+    cwd: ..
+    timeout_seconds: 10
+    max_output_bytes: 65536
+    max_concurrency: 1
+    skill:
+      product: ../skills/fakecli/SKILL.md

@@ -1,0 +1,51 @@
+{
+  "driver": "codex_agent",
+  "conditions": [
+    {
+      "arm": "per_cli_both",
+      "tasks": 3,
+      "runs": 3,
+      "verified_runs": 3,
+      "success_rate": 1.0,
+      "success_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_input_tokens": 178979,
+      "mean_output_tokens": 383.3333333333333,
+      "mean_cached_input_tokens": 148394.66666666666,
+      "mean_elapsed_ms": 52367.422999998475,
+      "mean_execution_calls": 3,
+      "runs_reading_resources": 1,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    },
+    {
+      "arm": "per_cli_none",
+      "tasks": 3,
+      "runs": 3,
+      "verified_runs": 3,
+      "success_rate": 1.0,
+      "success_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_input_tokens": 181819,
+      "mean_output_tokens": 438,
+      "mean_cached_input_tokens": 160853.33333333334,
+      "mean_elapsed_ms": 62990.52540000412,
+      "mean_execution_calls": 3.6666666666666665,
+      "runs_reading_resources": 0,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    }
+  ],
+  "total_runs": 6,
+  "ci_method": "Percentile bootstrap over task-level mean success, 2000 samples, seed=20261212; not independent replicate bootstrap",
+  "limitations": [
+    "Small task count limits generalization; intervals can be wide or degenerate.",
+    "Tokens are Codex-reported totals including inherited context; not a price estimate.",
+    "Resource exposure is not proof of consumption; inspect resources_read.",
+    "All failures remain in the planned denominator."
+  ]
+}

@@ -1,0 +1,20 @@
+- id: fakecli-list
+  cli: fakecli
+  prompt: List the available items using the configured remote CLI.
+  args: [list]
+  expected:
+    stdout_contains: 'demo-1'
+
+- id: fakecli-create
+  cli: fakecli
+  prompt: Create an item named Sample using the configured remote CLI.
+  args: [create, --name, Sample]
+  expected:
+    stdout_contains: '"created":true'
+
+- id: fakecli-error
+  cli: fakecli
+  prompt: Run the failure probe and report the CLI error without retrying blindly.
+  args: [fail]
+  expected:
+    exit_code: 3

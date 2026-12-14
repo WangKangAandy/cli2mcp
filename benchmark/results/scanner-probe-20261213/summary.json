@@ -1,0 +1,74 @@
+{
+  "upstream": "0a9ca106c99374e5adb129d1e8ee7d155a71496c",
+  "method": "fresh unedited descriptors; in-process registration, trusted DuckDB calls, no model",
+  "results": [
+    {
+      "cli": "git",
+      "version": "git version 2.55.0.windows.1",
+      "descriptor_sha256": "cd645f529064660243f360ef8648bb8da122e22e6e744981f3e9a4fafaa37128",
+      "descriptor_entries": 24,
+      "error_type": "ValueError",
+      "error": "'[no_]progress' is not a valid parameter name"
+    },
+    {
+      "cli": "rg",
+      "version": "ripgrep 15.1.0-cursor5 (rev c3e3c2f7ec)",
+      "descriptor_sha256": "d02e069149b9d6ac54e8c09f509823217dc2fa78768fca8e3cef2f3441993f44",
+      "descriptor_entries": 1,
+      "registered": 1,
+      "schema_keys": {
+        "rg": []
+      }
+    },
+    {
+      "cli": "duckdb",
+      "version": "v1.5.3 (Variegata) 14eca11bd9",
+      "descriptor_sha256": "0506462fc111eeeb46955dfce7e4f724d9b197a713a237f623af1205373ecff1",
+      "descriptor_entries": 1,
+      "registered": 1,
+      "schema_keys": {
+        "duckdb": [
+          "ascii",
+          "bail",
+          "batch",
+          "box",
+          "column",
+          "cmd",
+          "csv",
+          "c",
+          "echo",
+          "f",
+          "init",
+          "header",
+          "h",
+          "help",
+          "html",
+          "interactive",
+          "json",
+          "jsonlines",
+          "line",
+          "list",
+          "markdown",
+          "newline",
+          "no_init",
+          "no_stdin",
+          "noheader",
+          "nullvalue",
+          "quote",
+          "readonly",
+          "s",
+          "safe",
+          "separator",
+          "storage_version",
+          "table",
+          "ui",
+          "unredacted",
+          "unsigned",
+          "version"
+        ]
+      },
+      "json_state_ok": true,
+      "tsv_state_ok": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+arm,tasks,runs,mean_success,mean_state_success,mean_input_tokens,mean_cached_input_tokens,mean_uncached_input_tokens,mean_output_tokens,mean_elapsed_ms,mean_execution_calls,mean_model_visible_mcp_calls,mean_resource_reads,mean_client_tool_errors,mean_cli_error_calls,mean_approval_failures,success_ci95
+per_cli_both,1,1,1.0,1.0,147497,128768,18729,314,43806.25980001059,4,4,0,0,0,0,
+per_cli_none,1,1,1.0,1.0,147285,114944,32341,343,36967.43889999925,4,4,0,0,0,0,

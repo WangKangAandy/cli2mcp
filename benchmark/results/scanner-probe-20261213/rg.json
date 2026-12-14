@@ -1,0 +1,10 @@
+{
+  "command": "rg",
+  "tools": [
+    {
+      "name": "rg",
+      "description": "ripgrep 15.1.0-cursor5 (rev c3e3c2f7ec) Andrew Gallant <jamslam@gmail.com>",
+      "args": []
+    }
+  ]
+}

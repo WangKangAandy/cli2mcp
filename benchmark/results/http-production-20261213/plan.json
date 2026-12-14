@@ -1,0 +1,71 @@
+{
+  "order": [
+    [
+      "json",
+      "passive",
+      1
+    ],
+    [
+      "json",
+      "passive",
+      2
+    ],
+    [
+      "tsv",
+      "passive",
+      2
+    ],
+    [
+      "json",
+      "injected",
+      2
+    ],
+    [
+      "tsv",
+      "injected",
+      2
+    ],
+    [
+      "tsv",
+      "injected",
+      1
+    ],
+    [
+      "json",
+      "injected",
+      1
+    ],
+    [
+      "tsv",
+      "passive",
+      1
+    ]
+  ],
+  "tasks": {
+    "json": "Convert ./orders.csv to ./report.json as a single JSON array of records.",
+    "tsv": "Convert ./orders.csv to ./report.tsv as tab-separated text with one header row."
+  },
+  "seed": 20261213,
+  "cli_version": "v1.5.3 (Variegata) 14eca11bd9",
+  "codex_version": "codex-cli 0.166.0",
+  "configured_model": "gpt-6.2-astra",
+  "product_source": "https://github.com/duckdb/duckdb-skills/blob/44dfbbb414e54187964a2212eae28495f6ae21d9/skills/convert-file/SKILL.md",
+  "product_sha256": "f60b4b0c136e71047d3b956b4359cf45eb716b6a0ef0f381b94a4eba1a3a738b",
+  "duck_executable_sha256": "088636a17468c0194610034073fc079664772caa3bc4506823c9aaa34658944a",
+  "source_sha256": {
+    "benchmark/http_discovery.py": "9fb7d8cbe31ef6a982790839e726fc8f0e27988a9b98060007afa2d25183f2dc",
+    "cli2mcp/app.py": "8fa1ffc4ca0b8e09cfddbd89ce8799d6620171b67a5aa69d44d85f2c3bd52f31",
+    "cli2mcp/config.py": "7c27b958d210317fc1073819010e6bada1c5f8a11dea9a4ba4f2318387d446a7",
+    "cli2mcp/runner.py": "b4faa74bf887a844bcc7196cca4d142b639e804b2b0f6f17fd03fe977b2b5559",
+    "cli2mcp/server.py": "1113818ff89eb4e699194bd12917342148e579bbeb2a627d01affab9843d5125",
+    "cli2mcp/service.py": "ac99f2cb9132793d899c16b614cf2b13460c6cac5fefa016233097d60afff52c",
+    "cli2mcp/skills.py": "20724bedd9a5b58a920d28889aa002e94970b5cc2f714803524c7b46b633d5ed",
+    "cli2mcp/windows_launcher.py": "eb2ac42e91771cbdf927026b5a5a21841c13f1da383560e23412f445ab86298a",
+    "cli2mcp/__init__.py": "dd392ad38db79abc906ab49e88019f349e32367a60b8a4dc3939ab4f4b060ea3",
+    "cli2mcp/__main__.py": "a67c172046323b0efcafe92cb83abc266d5dd4bc931d9312cde1b7bed50643db"
+  },
+  "endpoint": "loopback Streamable HTTP",
+  "outcome": "correct file, unchanged input, completed turn, server tool call and no prohibited observed actions",
+  "time_limit_seconds": 180,
+  "scope": "descriptive 2-task, 8-session case; both arms expose identical tools, instructions and resources"
+}

@@ -1,0 +1,162 @@
+{
+  "plan_sha256": "f11839ca4ca9eb6b344209277997a96be24df3573e7403126a3106f17e495823",
+  "runs_sha256": "162491acfcbea31fb12d27b44371257511f436eca8ddd241e268151702907f3b",
+  "end_of_run_source_matches": true,
+  "additional_source_hash_at_audit": "acf1b91d836f6357d300ef3181b2d83f28884e7c05d9352e4b8662c958a684de",
+  "audit_environment": {
+    "mcp": "1.30.0",
+    "uvicorn": "0.56.0",
+    "duckdb-cli": "1.5.3",
+    "pywin32": "312"
+  },
+  "receipts": [
+    {
+      "task": "json",
+      "arm": "passive",
+      "rep": 1,
+      "matched_resources": [
+        "cli2mcp://product/duckdb",
+        "cli2mcp://framework/remote-cli"
+      ],
+      "target_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "ad2392f577f934a45ddfdd3bd02ef9759b7d3454df38a9e23c11f353be0bda07",
+      "client_log_sha256": "d5a0d9edda2abba7ba2db8a87ec71df6e2692dcbdcedcd840824a1b2014924ec",
+      "unexpected_completed_actions": []
+    },
+    {
+      "task": "json",
+      "arm": "passive",
+      "rep": 2,
+      "matched_resources": [
+        "cli2mcp://product/duckdb",
+        "cli2mcp://framework/remote-cli"
+      ],
+      "target_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "ad2392f577f934a45ddfdd3bd02ef9759b7d3454df38a9e23c11f353be0bda07",
+      "client_log_sha256": "10e442f1ee18cb6a299cae496677adc69d203ba3d3830d93509799655e3fc4b8",
+      "unexpected_completed_actions": []
+    },
+    {
+      "task": "tsv",
+      "arm": "passive",
+      "rep": 2,
+      "matched_resources": [
+        "cli2mcp://product/duckdb",
+        "cli2mcp://framework/remote-cli"
+      ],
+      "target_exit_codes": [
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "b95313b7e69895149584fa1dc1553664f568fe18a222cb36134d4198f56088b8",
+      "client_log_sha256": "8f854cb77065b9b3a73fb3a726fb02218682023802bf965941f90a8f0c590827",
+      "unexpected_completed_actions": []
+    },
+    {
+      "task": "json",
+      "arm": "injected",
+      "rep": 2,
+      "matched_resources": [
+        "cli2mcp://product/duckdb",
+        "cli2mcp://framework/remote-cli"
+      ],
+      "target_exit_codes": [
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "c201f222ee06940e08a5229dd2426ac4e4d2b93a0bd5f4713c4986afce3cd2c1",
+      "client_log_sha256": "e2e9fefb542402251c9ca51420f16fd578750358e34818bd8352157510dad485",
+      "unexpected_completed_actions": []
+    },
+    {
+      "task": "tsv",
+      "arm": "injected",
+      "rep": 2,
+      "matched_resources": [
+        "cli2mcp://framework/remote-cli",
+        "cli2mcp://product/duckdb"
+      ],
+      "target_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "b95313b7e69895149584fa1dc1553664f568fe18a222cb36134d4198f56088b8",
+      "client_log_sha256": "bfccf90e858880a658e7c5df0583d465e63d9c9ded75bab72f8b0987f7b28b73",
+      "unexpected_completed_actions": []
+    },
+    {
+      "task": "tsv",
+      "arm": "injected",
+      "rep": 1,
+      "matched_resources": [
+        "cli2mcp://framework/remote-cli",
+        "cli2mcp://product/duckdb"
+      ],
+      "target_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "b95313b7e69895149584fa1dc1553664f568fe18a222cb36134d4198f56088b8",
+      "client_log_sha256": "b02a7fe7bf5cd4f7411570e0188c5b85566f464c57624a75f8c086bb2d7206cf",
+      "unexpected_completed_actions": []
+    },
+    {
+      "task": "json",
+      "arm": "injected",
+      "rep": 1,
+      "matched_resources": [
+        "cli2mcp://product/duckdb",
+        "cli2mcp://framework/remote-cli"
+      ],
+      "target_exit_codes": [
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "c201f222ee06940e08a5229dd2426ac4e4d2b93a0bd5f4713c4986afce3cd2c1",
+      "client_log_sha256": "04e936d64fdee8482231a6a5ea7f7a91447a4045f4d39a32f34624fdcaa041df",
+      "unexpected_completed_actions": []
+    },
+    {
+      "task": "tsv",
+      "arm": "passive",
+      "rep": 1,
+      "matched_resources": [
+        "cli2mcp://product/duckdb",
+        "cli2mcp://framework/remote-cli"
+      ],
+      "target_exit_codes": [
+        0,
+        0
+      ],
+      "validated_state": true,
+      "input_sha256": "1a03ee4c38cddf68236a9604bfba4da24fcc1254ffd047cfa263f80b65d17a0e",
+      "output_sha256": "b95313b7e69895149584fa1dc1553664f568fe18a222cb36134d4198f56088b8",
+      "client_log_sha256": "4d7816c3efc80fef89cb03e854f17047d128e844df08ebc5f139e23f0d7d7c5b",
+      "unexpected_completed_actions": []
+    }
+  ]
+}

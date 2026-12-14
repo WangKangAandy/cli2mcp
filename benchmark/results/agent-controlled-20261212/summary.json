@@ -1,0 +1,127 @@
+{
+  "driver": "codex_agent",
+  "conditions": [
+    {
+      "arm": "per_cli_both",
+      "tasks": 12,
+      "runs": 60,
+      "verified_runs": 60,
+      "success_rate": 1.0,
+      "success_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_input_tokens": 112167.45,
+      "mean_output_tokens": 324.8833333333333,
+      "mean_cached_input_tokens": 99916.8,
+      "mean_elapsed_ms": 40002.37051333194,
+      "mean_execution_calls": 3.1166666666666667,
+      "runs_reading_resources": 5,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    },
+    {
+      "arm": "per_cli_framework",
+      "tasks": 12,
+      "runs": 60,
+      "verified_runs": 60,
+      "success_rate": 1.0,
+      "success_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_input_tokens": 114065.88333333333,
+      "mean_output_tokens": 320.3666666666667,
+      "mean_cached_input_tokens": 102073.6,
+      "mean_elapsed_ms": 37942.43765000016,
+      "mean_execution_calls": 3.0833333333333335,
+      "runs_reading_resources": 3,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    },
+    {
+      "arm": "per_cli_none",
+      "tasks": 12,
+      "runs": 60,
+      "verified_runs": 57,
+      "success_rate": 0.95,
+      "success_ci95": [
+        0.8833333333333333,
+        1.0
+      ],
+      "mean_input_tokens": 105158.06666666667,
+      "mean_output_tokens": 303.76666666666665,
+      "mean_cached_input_tokens": 93094.4,
+      "mean_elapsed_ms": 33085.20586999948,
+      "mean_execution_calls": 2.683333333333333,
+      "runs_reading_resources": 0,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    },
+    {
+      "arm": "per_cli_product",
+      "tasks": 12,
+      "runs": 60,
+      "verified_runs": 60,
+      "success_rate": 1.0,
+      "success_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_input_tokens": 117244.06666666667,
+      "mean_output_tokens": 342.71666666666664,
+      "mean_cached_input_tokens": 103682.13333333333,
+      "mean_elapsed_ms": 40817.09867166622,
+      "mean_execution_calls": 3.066666666666667,
+      "runs_reading_resources": 8,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    },
+    {
+      "arm": "structured_product",
+      "tasks": 12,
+      "runs": 60,
+      "verified_runs": 60,
+      "success_rate": 1.0,
+      "success_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_input_tokens": 118761.5,
+      "mean_output_tokens": 336.1166666666667,
+      "mean_cached_input_tokens": 106058.66666666667,
+      "mean_elapsed_ms": 41405.716974999814,
+      "mean_execution_calls": 2.9833333333333334,
+      "runs_reading_resources": 4,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    },
+    {
+      "arm": "unified_both",
+      "tasks": 12,
+      "runs": 60,
+      "verified_runs": 60,
+      "success_rate": 1.0,
+      "success_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_input_tokens": 113440.33333333333,
+      "mean_output_tokens": 357.8,
+      "mean_cached_input_tokens": 100981.33333333333,
+      "mean_elapsed_ms": 42280.758946666414,
+      "mean_execution_calls": 3.1,
+      "runs_reading_resources": 8,
+      "protocol_violations": 0,
+      "infra_incomplete_runs": 0
+    }
+  ],
+  "total_runs": 360,
+  "ci_method": "Percentile bootstrap over task-level mean success, 2000 samples, seed=20261212; not independent replicate bootstrap",
+  "limitations": [
+    "Small task count limits generalization; intervals can be wide or degenerate.",
+    "Tokens are Codex-reported totals including inherited context; not a price estimate.",
+    "Resource exposure is not proof of consumption; inspect resources_read.",
+    "All failures remain in the planned denominator."
+  ]
+}

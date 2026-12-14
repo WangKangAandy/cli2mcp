@@ -1,0 +1,103 @@
+import asyncio, collections, hashlib, json, re, sqlite3, struct, subprocess, sys, tempfile, zlib
+from pathlib import Path
+from contextlib import closing
+
+ROOT=Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(ROOT))
+from benchmark.corpus import TASKS,prepare,registrations,TEXTS,INITIAL_ROWS,git_env
+from benchmark.export_evidence import allowed
+from cli2mcp.service import ExecutionService
+
+def sha(data):return hashlib.sha256(data).hexdigest()
+
+async def main():
+    study=ROOT/'benchmark/results/agent-controlled-20261212'
+    raw=(study/'runs.jsonl').read_bytes()
+    runs=[json.loads(l) for l in raw.decode().splitlines() if l]
+    private=ROOT/'.local/agent-trials'/study.name
+    known_objects=set();known_db=set()
+    scratch=ROOT/'.local/content-review-reference';scratch.mkdir(exist_ok=True)
+    for task in TASKS:
+        with tempfile.TemporaryDirectory(dir=scratch) as d:
+            work=Path(d);prepare(task,work)
+            known_db.add(sha((work/'inventory.db').read_bytes()))
+            known_objects.update(sha(p.read_bytes()) for p in (work/'repo/.git/objects').glob('*/*') if p.is_file())
+            service=ExecutionService(registrations(work))
+            for args in task.reference_args:await service.execute(task.cli,list(args))
+            known_db.add(sha((work/'inventory.db').read_bytes()))
+            known_objects.update(sha(p.read_bytes()) for p in (work/'repo/.git/objects').glob('*/*') if p.is_file())
+    expected_text={'repo/README.txt':'Initial content\n','repo/obsolete.txt':'Old content\n','repo/notes.txt':'Research notes\n',**{'text/'+k:v for k,v in TEXTS.items()}}
+    counts=collections.Counter();unique=collections.defaultdict(set);anomalies=[];files={};git_objects={};db_reports={}
+    for run in runs:
+        trial=f"{run['task_id']}-{run['arm']}-{run['replicate']}";work=private/trial/'workspace'
+        for path in work.rglob('*'):
+            if not path.is_file():continue
+            rel=path.relative_to(work).as_posix()
+            if not allowed(rel):continue
+            data=path.read_bytes();h=sha(data);files[trial+'/'+rel]=h
+            category='other';ok=True
+            if rel in expected_text:
+                category='fixture_text';ok=data in [expected_text[rel].encode(),expected_text[rel].replace('\n','\r\n').encode()]
+            elif rel=='inventory.db':
+                category='database_exact' if h in known_db else 'database_semantic_only'
+                if h not in db_reports:
+                    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as db:
+                        objects=db.execute("SELECT type,name,tbl_name FROM sqlite_master ORDER BY type,name").fetchall()
+                        rows=db.execute('SELECT item,stock,price FROM inventory ORDER BY item').fetchall()
+                        valid_rows=rows in [INITIAL_ROWS,[('book',4,12),('eraser',0,1),('pen',8,2)],[('book',4,12),('pen',3,2)],INITIAL_ROWS+[('ruler',9,3)]]
+                        names={r[1] for r in objects};valid_schema=names<={'inventory','summary','sqlite_autoindex_inventory_1'} and all(r[0] in {'table','index'} for r in objects)
+                        valid_summary='summary' not in names or db.execute('SELECT total_value FROM summary').fetchall()==[(54,)]
+                        db_reports[h]={'exact_reference_bytes':h in known_db,'synthetic_rows':valid_rows,'expected_schema_objects':valid_schema,'expected_summary':valid_summary,'integrity':db.execute('PRAGMA integrity_check').fetchone()[0]=='ok','freelist_pages':db.execute('PRAGMA freelist_count').fetchone()[0]}
+                ok=all(db_reports[h][k] for k in ['synthetic_rows','expected_schema_objects','expected_summary','integrity'])
+            elif rel.startswith('repo/.git/objects/'):
+                category='git_object_exact' if h in known_objects else 'git_object_semantic_only'
+                if h not in git_objects:
+                    rawobj=zlib.decompress(data);header,payload=rawobj.split(b'\0',1);typ,size=header.split();ok=int(size)==len(payload)
+                    obj_hash=hashlib.sha1(rawobj).hexdigest();ok &= obj_hash==path.parent.name+path.name
+                    if h not in known_objects:
+                        if typ==b'blob':ok &= payload in [x.encode() for x in ['Initial content\n','Old content\n','Research notes\n','Initial content\r\n','Old content\r\n','Research notes\r\n']]
+                        elif typ==b'commit':
+                            head,message=payload.split(b'\n\n',1);ok &= message.strip() in [b'Initial',b'Add notes',b'Remove obsolete']
+                            for line in head.splitlines():
+                                if line.startswith((b'author ',b'committer ')):ok &= bool(re.fullmatch(rb'(author|committer) Benchmark <benchmark@example.invalid> [0-9]+ [+-][0-9]{4}',line))
+                                elif line.startswith((b'tree ',b'parent ')):ok &= bool(re.fullmatch(rb'(tree|parent) [a-f0-9]{40}',line))
+                                else:ok=False
+                        elif typ==b'tag':
+                            head,message=payload.split(b'\n\n',1);ok &= message.strip()==b'First release'
+                            for line in head.splitlines():
+                                ok &= bool(re.fullmatch(rb'object [a-f0-9]{40}|type commit|tag release-1|tagger Benchmark <benchmark@example.invalid> [0-9]+ [+-][0-9]{4}',line))
+                        elif typ==b'tree':
+                            rest=payload
+                            while rest:
+                                item,rest=rest.split(b'\0',1);ok &= item in [b'100644 README.txt',b'100644 obsolete.txt',b'100644 notes.txt'];rest=rest[20:]
+                        else:ok=False
+                    git_objects[h]={'type':typ.decode(),'exact_reference_bytes':h in known_objects,'synthetic_content':bool(ok)}
+                ok=git_objects[h]['synthetic_content']
+            elif rel=='repo/.git/HEAD':
+                category='git_head';ok=data.strip() in [b'ref: refs/heads/main',b'ref: refs/heads/analysis']
+            elif rel.startswith('repo/.git/refs/'):
+                category='git_ref';ok=rel in ['repo/.git/refs/heads/main','repo/.git/refs/heads/analysis','repo/.git/refs/tags/release-1'] and bool(re.fullmatch(rb'[a-f0-9]{40}\n?',data))
+            elif rel.startswith('repo/.git/logs/'):
+                category='git_log'
+                for line in data.splitlines():
+                    ok &= bool(re.fullmatch(rb'[a-f0-9]{40} [a-f0-9]{40} Benchmark <benchmark@example.invalid> [0-9]+ [+-][0-9]{4}\t(commit \(initial\): Initial|commit: Add notes|commit: Remove obsolete|branch: Created from HEAD|checkout: moving from main to analysis|checkout: moving from analysis to analysis)',line))
+            elif rel=='repo/.git/index':
+                category='git_index';ok=data[:4]==b'DIRC' and hashlib.sha1(data[:-20]).digest()==data[-20:]
+                version,count=struct.unpack('>II',data[4:12]);ok &= version==2 and count in [1,2,3]
+                pos=12
+                for _ in range(count):
+                    end=data.index(b'\0',pos+62);name=data[pos+62:end];ok &= name in [b'README.txt',b'obsolete.txt',b'notes.txt'];pos+=((end-pos+1+7)//8)*8
+                while pos<len(data)-20:
+                    typ=data[pos:pos+4];size=struct.unpack('>I',data[pos+4:pos+8])[0];ok &= typ==b'TREE';body=data[pos+8:pos+8+size]
+                    if typ==b'TREE':
+                        match=re.match(rb'\0[0-9]+ 0\n',body)
+                        ok &= bool(match and len(body)-match.end()==20)
+                    pos+=8+size
+            else:ok=False
+            counts[category]+=1;unique[category].add(h)
+            if not ok:anomalies.append({'trial':trial,'category':category,'sha256':h,'path_sha256':sha(rel.encode())})
+    result={'runs_reviewed':len(runs),'runs_prefix_sha256':sha(raw),'counts':dict(counts),'unique_counts':{k:len(v) for k,v in unique.items()},'anomalies':anomalies,'databases':db_reports,'git_objects':git_objects,'files_sha256':files,'limitations':['Only completed trial allowlisted workspace files inspected. No raw model events/answers/stderr read.','Semantic checks are not forensic sanitization of unknown bytes, unreachable pages or hidden data.','Exact database hashes are compared with trusted same-runtime reference fixtures.']}
+    out=ROOT/'.local/content-review-report.json';out.write_text(json.dumps(result,indent=2),encoding='utf-8')
+    print(json.dumps({k:result[k] for k in ['runs_reviewed','counts','unique_counts']},indent=2));print('anomalies',len(anomalies));print('report',out)
+
+asyncio.run(main())

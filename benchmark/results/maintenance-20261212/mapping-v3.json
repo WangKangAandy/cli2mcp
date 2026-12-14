@@ -1,0 +1,12 @@
+{
+  "create": {
+    "command": "add",
+    "flag": "--label"
+  },
+  "list": {
+    "command": "list"
+  },
+  "count": {
+    "command": "count"
+  }
+}

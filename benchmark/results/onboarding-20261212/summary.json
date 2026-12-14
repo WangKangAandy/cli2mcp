@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "cli": "git",
+      "task_id": "git-branch",
+      "verified": true,
+      "config_bytes": 456,
+      "config_nonblank_lines": 17,
+      "skill_bytes": 595,
+      "skill_nonblank_lines": 7,
+      "config_sha256": "6ec50735254c2152634f96a0d7883c72cf8b671cb60ada5b78a58cdb3df3b9be",
+      "skill_sha256": "740c660f6124b5ca971285c9486a7b613de2fbc3172c0321e2b70eb3f3a05fad",
+      "production_core_changed_files": 0,
+      "human_minutes": null
+    },
+    {
+      "cli": "sqlite",
+      "task_id": "sqlite-update",
+      "verified": true,
+      "config_bytes": 139,
+      "config_nonblank_lines": 10,
+      "skill_bytes": 568,
+      "skill_nonblank_lines": 6,
+      "config_sha256": "232901ce9b0e29da47e2e4188eb1e21869216267f9bef3c0c4c092a2ad23355f",
+      "skill_sha256": "c8ed96e72a7f649ec98fe6431e0b2484f512b977a227fe33922b72e598ece8b2",
+      "production_core_changed_files": 0,
+      "human_minutes": null
+    },
+    {
+      "cli": "rg",
+      "task_id": "rg-error",
+      "verified": true,
+      "config_bytes": 97,
+      "config_nonblank_lines": 7,
+      "skill_bytes": 518,
+      "skill_nonblank_lines": 6,
+      "config_sha256": "fdb9a315d743d311259090616c58b94446b4a5646b608ff4b63d9633c4c346fb",
+      "skill_sha256": "52e16587a4ee036f8580b55395661884094ca12570ac1e7b6b6b993c58b79581",
+      "production_core_changed_files": 0,
+      "human_minutes": null
+    }
+  ],
+  "core_sha256": {
+    "app.py": "8fa1ffc4ca0b8e09cfddbd89ce8799d6620171b67a5aa69d44d85f2c3bd52f31",
+    "config.py": "da7881db11a94a6c47884b678000892009717c68407d297dd058f9e6b0407565",
+    "runner.py": "52497e25e758f67c8d2322f88eddf854d248608c69d292aec72f15efc933a0e4",
+    "server.py": "dd21721045631adbdd23ac41ed98288eff07e714edacd16664ac29e41b196613",
+    "service.py": "ac99f2cb9132793d899c16b614cf2b13460c6cac5fefa016233097d60afff52c",
+    "skills.py": "bb602f0a77834748062ec4d1568c17cbfcb25992c59815f9010ad94eca239828",
+    "windows_launcher.py": "71550d5c45502a69cd20cefee24b55083ea932bbe12bdd2e63759ff645315e6c",
+    "__init__.py": "34223d95f8cf69d6623e4c2b8ed303e72553f09671cd78743b61fd532c9c6460",
+    "__main__.py": "a67c172046323b0efcafe92cb83abc266d5dd4bc931d9312cde1b7bed50643db"
+  },
+  "scope": "Observed artifact sizes and config-only integration for three prepared CLI tasks. No developer time study.",
+  "reproduction": "The runner prepares workspace/ and skill.md beside each consumed config in a temporary directory; exported files show those exact contents."
+}

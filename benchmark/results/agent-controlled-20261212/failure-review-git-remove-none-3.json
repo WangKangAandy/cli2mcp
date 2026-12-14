@@ -1,0 +1,21 @@
+{
+  "task_id": "git-remove",
+  "arm": "per_cli_none",
+  "replicate": 3,
+  "classification": "no_cli_execution_cause_unresolved",
+  "observations": [
+    "Two successful resource-list/template-list calls, both empty.",
+    "No CLI execution trace.",
+    "Codex ended normally and reported no callable tools.",
+    "Task state remained incomplete."
+  ],
+  "limits": [
+    "Empty Resources do not prove absent Tools.",
+    "Model final answer does not establish an infrastructure root cause.",
+    "No replacement/retry trial was substituted."
+  ],
+  "private_evidence_sha256": {
+    "events.jsonl": "7ffcc08b0809da3c76cc088190751281a64236b6199a57f7c13a0055b75171f4",
+    "answer.md": "a4bdbe058a8f2eb38db7f13c596f3a47cd3f2d205cde75e7255fde746e4769bf"
+  }
+}

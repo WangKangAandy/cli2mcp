@@ -1,0 +1,233 @@
+{
+  "command": "duckdb",
+  "tools": [
+    {
+      "name": "duckdb",
+      "description": "duckdb command",
+      "args": [
+        {
+          "name": "-ascii",
+          "description": "set output mode to 'ascii'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-bail",
+          "description": "stop after hitting an error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-batch",
+          "description": "force batch I/O'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-box",
+          "description": "set output mode to 'box'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-column",
+          "description": "set output mode to 'column'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-cmd",
+          "description": "run \"COMMAND\" before reading stdin",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-csv",
+          "description": "set output mode to 'csv'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-c",
+          "description": "run \"COMMAND\" and exit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-echo",
+          "description": "print commands before execution",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-f",
+          "description": "read/process named file and exit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-init",
+          "description": "read/process named file",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-header",
+          "description": "turn headers on",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-h",
+          "description": "show help message",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-help",
+          "description": "show help message",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-html",
+          "description": "set output mode to HTML",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-interactive",
+          "description": "force interactive I/O",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-json",
+          "description": "set output mode to 'json'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-jsonlines",
+          "description": "set output mode to 'jsonlines'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-line",
+          "description": "set output mode to 'line'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-list",
+          "description": "set output mode to 'list'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-markdown",
+          "description": "set output mode to 'markdown'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-newline",
+          "description": "set output row separator. Default: '\\n'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-no-init",
+          "description": "skip processing the init file",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-no-stdin",
+          "description": "exit after processing options instead of reading stdin",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-noheader",
+          "description": "turn headers off",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-nullvalue",
+          "description": "set text string for NULL values. Default 'NULL'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-quote",
+          "description": "set output mode to 'quote'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-readonly",
+          "description": "open the database read-only",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-s",
+          "description": "run \"COMMAND\" and exit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-safe",
+          "description": "enable safe-mode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-separator",
+          "description": "set output column separator. Default: '|'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-storage-version",
+          "description": "database storage compatibility version to use. Default: 'v0.10.0'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-table",
+          "description": "set output mode to 'table'",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-ui",
+          "description": "launches a web interface using the ui extension (configurable with .ui_command)",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-unredacted",
+          "description": "allow printing unredacted secrets",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-unsigned",
+          "description": "allow loading of unsigned extensions",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "-version",
+          "description": "show DuckDB version",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

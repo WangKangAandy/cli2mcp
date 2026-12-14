@@ -1,0 +1,51 @@
+{
+  "scope": "controlled_fixture_not_human_effort",
+  "adapter_core_unchanged": true,
+  "adapter_source_sha256": {
+    "app.py": "8fa1ffc4ca0b8e09cfddbd89ce8799d6620171b67a5aa69d44d85f2c3bd52f31",
+    "config.py": "1c27655304548ba2c2335aea2ef4b13359166f27779e9e6b63b7b9bcbfdb2471",
+    "runner.py": "255d91c99409656eb6014a6b66dd5af7537a1e4da0a1d4001ccaef3e2f68dd57",
+    "server.py": "dd21721045631adbdd23ac41ed98288eff07e714edacd16664ac29e41b196613",
+    "service.py": "ac99f2cb9132793d899c16b614cf2b13460c6cac5fefa016233097d60afff52c",
+    "skills.py": "bb602f0a77834748062ec4d1568c17cbfcb25992c59815f9010ad94eca239828",
+    "windows_launcher.py": "71550d5c45502a69cd20cefee24b55083ea932bbe12bdd2e63759ff645315e6c",
+    "__init__.py": "34223d95f8cf69d6623e4c2b8ed303e72553f09671cd78743b61fd532c9c6460",
+    "__main__.py": "a67c172046323b0efcafe92cb83abc266d5dd4bc931d9312cde1b7bed50643db"
+  },
+  "measured_developer_hours": null,
+  "additive": {
+    "argv_new_command_verified": true,
+    "old_structured_has_new_tool": false,
+    "updated_structured_count_verified": true
+  },
+  "breaking": {
+    "old_argv_exit_code": 2,
+    "updated_argv_verified": true,
+    "old_structured_exit_code": 2,
+    "updated_structured_verified": true
+  },
+  "changes": {
+    "additive_mapping": {
+      "added_lines": 3,
+      "removed_lines": 0
+    },
+    "breaking_mapping": {
+      "added_lines": 2,
+      "removed_lines": 2
+    },
+    "additive_skill": {
+      "added_lines": 1,
+      "removed_lines": 0
+    },
+    "breaking_skill": {
+      "added_lines": 1,
+      "removed_lines": 1
+    }
+  },
+  "limitations": [
+    "Synthetic three-version CLI; not a longitudinal field study.",
+    "Both approaches keep their generic core unchanged; structured wrapper edits mapping data.",
+    "Native argv accepts new syntax but stale instructions still fail on breaking changes.",
+    "No automatic command learning or human time saving is established."
+  ]
+}

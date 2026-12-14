@@ -1,0 +1,18 @@
+{
+  "commit": "0a9ca106c99374e5adb129d1e8ee7d155a71496c",
+  "tracked_worktree_clean_at_followup": true,
+  "local_file_hashes": {
+    "src/cli2mcp/__init__.py": "b682b2d0b0672bff8705d59a3fc1cdb5f541d9dfa0a74f22f09577336bfbfee7",
+    "src/cli2mcp/__main__.py": "a9aa82dc57748ac39a04b021f6beb4c86c2abd6f0bd22fc129384cd73a27d061",
+    "src/cli2mcp/cli.py": "893c4bc30381b01305b59e04ff5521bba586a5fab64717b2961eb0869e437619",
+    "src/cli2mcp/parser.py": "9eb04e47bee7809f8de0dbe105f9451a8c005ef8909eb57620859042b3be77aa",
+    "src/cli2mcp/parsers/__init__.py": "667a677a251674022fbf0378759a9abc9f0d8070622893629aaf1d90f237990d",
+    "src/cli2mcp/parsers/cobra.py": "322889c3ce77b92aef53f922783fe2099315cfbc9b5048303f7832c0a7d8bc2e",
+    "src/cli2mcp/parsers/common.py": "2603b807526d23bbdaad31f9e0cd24918201406c7a8d35c0fb08fffd80300081",
+    "src/cli2mcp/parsers/gnu.py": "6efb739321ac6c6b3c24ef88dd57eeca46221e68e196084eb9e5a7dc82c33d86",
+    "src/cli2mcp/parsers/plain.py": "e92e9bead5800f77d41401995b500644269195fb01e16a2563a118e54ce54bd0",
+    "src/cli2mcp/scanner.py": "a746e3ed21f3794c18955278cff4468093db3aa51ae02c2a0edb3a24c4f83604",
+    "src/cli2mcp/server.py": "cc67509f750b13bb66c63ca374b47a4d9765edf9f9513abb08da767e657881b3"
+  },
+  "tracked_sources_match_commit_normalizing_line_endings": true
+}

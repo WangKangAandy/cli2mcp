@@ -1,0 +1,17 @@
+{
+  "runs": 360,
+  "item_error_messages": 720,
+  "classified_counts": {
+    "ignored_user_config_warning": 720
+  },
+  "unknown_message_sha256": [],
+  "min_per_trial": 2,
+  "max_per_trial": 2,
+  "ignored_keys": [
+    "disable_response_storage",
+    "preferred_auth_method"
+  ],
+  "note": "Existing user configuration emitted duplicated warnings; no user configuration was changed. Warning count is distinct from tool-call errors and task success.",
+  "strict_audit_sha256": "f2390ae0f597ed6e562401c2636b55d039ee1c90b214faea4c6a8da7fa1bd91a",
+  "runs_sha256": "a23410ba858e88ed4b221805e3a8a470c32c31cb9049bf6278c69f5c5fd28909"
+}

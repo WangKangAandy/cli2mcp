@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cli2mcp"
+version = "0.2.0"
+description = "Expose configured command-line tools as remote MCP tools"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=1.28.1,<2",
+  "PyYAML>=6.0",
+  "pywin32>=310; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+cli2mcp = "cli2mcp.app:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["cli2mcp*"]

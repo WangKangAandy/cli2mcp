@@ -1,6 +1,6 @@
 # CLI2MCP 架构设计
 
-状态：MVP 架构基线草案（已完成独立代理架构评审）；本轮实现补充见下方及[扩展性评估](google-reference-and-extensibility.md)，已验证范围以[证据索引](evidence-index.md)为准。
+状态：MVP 架构基线草案（已完成独立代理架构评审）；本轮实现补充见下方及[扩展性评估](google-reference-and-extensibility.md)，已验证范围以[证据索引](../benchmark/README.md)为准。
 
 2026-12-12 实现补充：生产和研究接口共用独立 `ExecutionService`；支持配置多个 CLI、每 CLI 一个 Tool、Tool 别名与严格配置校验；Framework/Product Skill 及显式引用文档在启动时快照读取；Windows 使用 Job Object，Unix 使用进程组处理超时和取消。执行成功、非零退出、启动失败和超时均保留结构化执行结果；调用进入处理函数之前的协议或 Schema 错误由 MCP SDK 返回。交互登录、后台任务和租户路由仍不在现有执行契约内。下文的可选功能或未来扩展不等于已经实现。
 

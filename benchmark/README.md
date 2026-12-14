@@ -25,8 +25,7 @@ order. The analyzer rejects missing/duplicate runs. It does not drop failures.
 
 The Agent/Skill comparison matrix below has a runnable Codex driver; the complete
 360-trial study has 357 strictly verified successes and retains all three failures.
-`run_fakecli.py` remains a legacy smoke script;
-its static output checks and zero Token fields must not appear as paper results.
+The small CLI in `examples/` is a smoke fixture, not paper evidence.
 
 ## Codex Agent trials
 
@@ -71,71 +70,8 @@ The full protocol and limitations are in [experiment-protocol.md](../docs/experi
 The offline fixtures need no private CLI credentials or business services.
 Actual Agent trials additionally require the configured external model service.
 
-## Comparison matrix
 
-Each task is evaluated under these arms:
+For the later lifecycle comparison and proposal cases, see [results and replication steps](../docs/paper/remote-cli-results.zh-CN.md).
 
-| Arm | Interface |
-|---|---|
-| `shell` | Agent invokes the local CLI through a shell |
-| `unified_tool` | One generic `execute(command, args)` Tool |
-| `per_cli` | One MCP Tool per CLI, no Skill |
-| `framework_skill` | Per-CLI Tool plus Framework Skill |
-| `product_skill` | Per-CLI Tool plus Product Skill |
-| `two_level_skill` | Per-CLI Tool plus Framework and Product Skills |
-
-The primary CLI2MCP arm is `two_level_skill`.
-
-## Task format
-
-Tasks must define an independently checkable verifier. An Agent's self-reported completion is never used as the sole success signal.
-
-```yaml
-id: fakecli-list
-cli: fakecli
-prompt: List the available items using the remote CLI.
-args_hint: [list]
-verifier:
-  type: stdout_json_contains
-  path: items[0].id
-  equals: demo-1
-```
-
-## Result format
-
-Every run should produce one JSON record:
-
-```json
-{
-  "task_id": "fakecli-list",
-  "arm": "two_level_skill",
-  "model": "model-id",
-  "agent": "agent-id",
-  "replicate": 1,
-  "success": true,
-  "tool_calls": 1,
-  "retries": 0,
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "wall_time_ms": 0,
-  "cli_execution_ms": 0,
-  "verification": {"passed": true}
-}
-```
-
-## Required reporting
-
-- Run every task at least five times per arm/model combination;
-- Randomize task and arm order where possible;
-- Report mean, median and 95% confidence intervals;
-- Publish raw JSON records and verifier code;
-- Separate network/transport time from CLI process time;
-- Report failures and discarded runs with reasons.
-
-## Run the deterministic infrastructure smoke benchmark
-
-```powershell
-python benchmark/run_fakecli.py > benchmark/results.fakecli.json
-```
-
-This command verifies the CLI execution and external-result checks without an LLM. Future Agent adapters should emit the same record shape and replace the direct runner arm with the comparison arms above.
+- [Historical HTTP study and version isolation](../docs/paper/reproduce-revision.md)
+- [Document/command compatibility diagnostic](results/lifecycle-20261214/document-compatibility.json)

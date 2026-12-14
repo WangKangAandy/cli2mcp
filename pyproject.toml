@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cli2mcp"
 version = "0.2.0"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE"]
 description = "Expose configured command-line tools as remote MCP tools"
 requires-python = ">=3.11"
 dependencies = [

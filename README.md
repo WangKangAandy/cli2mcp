@@ -1,8 +1,8 @@
 # CLI2MCP
 
-Expose a noninteractive command-line program to MCP clients without writing a handler for each subcommand. Register one tool per executable, pass native arguments as an array, and publish usage documents as MCP resources. In dynamic mode an owner can add, replace or withdraw a binding after clients connect.
+English | [简体中文](README.zh-CN.md)
 
-**Repository:** <https://github.com/WangKangAandy/cli2mcp>
+Expose a noninteractive command-line program to MCP clients without writing a handler for each subcommand. Register one tool per executable, pass native arguments as an array, and publish usage documents as MCP resources. In dynamic mode an owner can add, replace or withdraw a binding after clients connect.
 
 ## Try it locally
 
@@ -26,13 +26,12 @@ One instance uses the server account's CLI environment. An owner-approved downlo
 **Publishing Remote CLI Capabilities to Connected Agents: Binding Executables and Usage Documents through MCP**  
 Wang Kang, Independent Researcher, Hefei, China.
 
-[Read the paper (PDF)](artifacts/submission-20261214/paper.pdf) · [Editable Word](artifacts/submission-20261214/paper.docx) · [Manuscript source](docs/paper/manuscript.md) · [Versioned snapshot](https://github.com/WangKangAandy/cli2mcp/tree/paper-review-2026-12-14)
+[English paper (PDF)](artifacts/submission-20261214/paper.pdf) · [Editable Word](artifacts/submission-20261214/paper.docx) · [English source](docs/paper/manuscript.md) · [中文论文 PDF](artifacts/submission-20261214/paper.zh-CN.pdf) · [中文 Word](artifacts/submission-20261214/paper.zh-CN.docx) · [中文全文](docs/paper/manuscript.zh-CN.md) · [Versioned snapshot](https://github.com/WangKangAandy/cli2mcp/tree/paper-review-2026-12-14)
 
-- [Lifecycle results and replication instructions (Chinese)](docs/paper/remote-cli-results.zh-CN.md)
-- [Historical agent studies and isolated 0.1.1 restoration](docs/paper/reproduce-revision.md)
-- [Document/command compatibility diagnostic](benchmark/results/lifecycle-20261214/document-compatibility.json)
-- [Study records and generated tables](benchmark/results/)
+For protocols and trial records, see the [experiment index](benchmark/README.md). Verify the package from this directory with `python -m benchmark.verify_paper_package`; no model calls or private records are needed. The lifecycle, invocation and HTTP studies are not pooled. Raw model events and enterprise records are not distributed.
 
-After dependencies are installed, run `python -m benchmark.verify_paper_package` from this directory to check the tracked artifact and recompute the reported summaries. No model calls or private data are needed for that step. The 0.2.0 lifecycle study, historical 360-session invocation study, and eight-session document-delivery study have different interventions and are not pooled. Raw model events and private enterprise records are not distributed.
+## License
 
-Third-party material retains its accompanying notices. This repository does not specify a project-wide open-source license.
+CLI2MCP is available for non-commercial research and experimentation under the [PolyForm Noncommercial License 1.0.0](LICENSE). For commercial use, commercial distribution, or integration into commercial products or services outside the purposes permitted by that license, obtain a separate commercial license from the copyright holder, Wang Kang: <wangkang_andy@163.com>.
+
+The license text governs the permitted purposes. Preserve the [required notice](NOTICE) when redistributing the software. Third-party materials retain their own licenses, including the [DuckDB Skill notice](benchmark/publication/duckdb-convert/LICENSE).

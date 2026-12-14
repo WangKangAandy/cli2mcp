@@ -53,4 +53,4 @@ conditions or retroactively prove its environment was fully pinned.
   configure the real interpreter and prefix_args instead.
 - No interactive login streaming, TTY or persistent shell.
 - Network-authenticated DWS is a case study, not part of offline public tests.
-- The provided GitHub Actions workflow has not yet been run on a hosted repository.
+- Historical local validation and hosted CI are separate evidence. The [hosted workflow history](https://github.com/WangKangAandy/cli2mcp/actions/workflows/tests.yml) records subsequent checkout-based runs.

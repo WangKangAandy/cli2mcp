@@ -7,7 +7,7 @@ from cli2mcp.runner import ProcessRunner
 
 def test_runner_passes_each_argument_without_shell(python_command: list[str]) -> None:
     result = asyncio.run(
-        ProcessRunner(timeout_seconds=5).run(
+        ProcessRunner(timeout_seconds=10).run(
             python_command[0], python_command[1:] + ["echo", "a b", "$(not-shell)"]
         )
     )

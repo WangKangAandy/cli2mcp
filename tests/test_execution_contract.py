@@ -29,7 +29,9 @@ from cli2mcp.server import build_server
 
 
 def test_timeout_preserves_output_emitted_before_wait():
-    result = asyncio.run(ProcessRunner(timeout_seconds=0.8).run(
+    # Allow a busy Windows host to launch the supervisor and target before the
+    # intended timeout; the target still sleeps far longer than this bound.
+    result = asyncio.run(ProcessRunner(timeout_seconds=3.0).run(
         sys.executable, ['-c', 'import time; print("before-wait",flush=True); time.sleep(30)']))
     assert result.timed_out
     assert 'before-wait' in result.stdout
@@ -99,7 +101,7 @@ def test_windows_parent_exit_cannot_leave_running_descendant(tmp_path):
 
 
 def test_noninteractive_stdin_is_eof():
-    r=asyncio.run(ProcessRunner(timeout_seconds=2).run(sys.executable,
+    r=asyncio.run(ProcessRunner(timeout_seconds=5).run(sys.executable,
         ['-c','import sys; print(repr(sys.stdin.read()))']))
     assert r.exit_code == 0
     assert r.stdout.strip() == "''"

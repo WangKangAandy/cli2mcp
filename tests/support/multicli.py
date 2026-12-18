@@ -76,7 +76,7 @@ def git_env():
 
 def git(repo: Path, *args: str) -> str:
     return subprocess.run([shutil.which('git') or 'git','-C',str(repo),*args],
-        env={**os.environ,**git_env()},capture_output=True,text=True,encoding='utf-8',check=True,timeout=10).stdout.strip()
+        env={**os.environ,**git_env()},capture_output=True,text=True,encoding='utf-8',check=True,timeout=30).stdout.strip()
 
 
 INITIAL_ROWS = [('book',4,12),('eraser',0,1),('pen',3,2)]

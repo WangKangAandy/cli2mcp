@@ -5,7 +5,6 @@ from pathlib import Path
 
 from cli2mcp.config import load_config
 from cli2mcp.server import build_server
-from mcp.server.fastmcp.exceptions import ToolError
 
 
 def test_custom_tool_alias_has_explicit_native_cli_mapping(tmp_path):

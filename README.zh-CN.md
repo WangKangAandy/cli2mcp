@@ -28,7 +28,7 @@ Wang Kang，独立研究者，中国合肥。
 
 [中文 PDF](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.zh-CN.pdf) · [中文 Word](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.zh-CN.docx) · [中文全文](docs/paper/manuscript.zh-CN.md) · [英文 PDF](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.pdf) · [英文 Word](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.docx) · [英文论文固定版本](https://github.com/WangKangAandy/cli2mcp/tree/paper-review-2026-12-14)
 
-完整实验驱动、逐次记录和复现说明保存在[论文发行页](https://github.com/WangKangAandy/cli2mcp/releases/tag/bilingual-2026-12-14)。下载 **Source code (zip)**，解压后在快照根目录运行 `python -m benchmark.verify_paper_package`。主分支仅保留[本地传输基准](benchmark/README.md)。
+完整实验驱动、逐次记录和复现说明保存在[论文发行页](https://github.com/WangKangAandy/cli2mcp/releases/tag/bilingual-2026-12-14)。下载 **Source code (zip)**，解压后在快照根目录运行 `python -m benchmark.verify_paper_package`。主分支仅保留[本地传输基准](benchmark/README.md)，验证器有意只放在论文快照中。
 
 ## 许可
 

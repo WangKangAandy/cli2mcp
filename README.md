@@ -28,7 +28,7 @@ Wang Kang, Independent Researcher, Hefei, China.
 
 [English paper (PDF)](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.pdf) · [Editable Word](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.docx) · [English source](docs/paper/manuscript.md) · [中文论文 PDF](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.zh-CN.pdf) · [中文 Word](https://github.com/WangKangAandy/cli2mcp/releases/download/bilingual-2026-12-14/paper.zh-CN.docx) · [中文全文](docs/paper/manuscript.zh-CN.md) · [Versioned snapshot](https://github.com/WangKangAandy/cli2mcp/tree/paper-review-2026-12-14)
 
-The [paper release](https://github.com/WangKangAandy/cli2mcp/releases/tag/bilingual-2026-12-14) preserves the complete experiment drivers, records and instructions. Download **Source code (zip)** and run `python -m benchmark.verify_paper_package` from the extracted snapshot after installing its dependencies. The default branch keeps only the [local transport benchmark](benchmark/README.md).
+The [paper release](https://github.com/WangKangAandy/cli2mcp/releases/tag/bilingual-2026-12-14) preserves the complete experiment drivers, records and instructions. Download **Source code (zip)** and run `python -m benchmark.verify_paper_package` from the extracted snapshot after installing its dependencies. The default branch keeps only the [local transport benchmark](benchmark/README.md); the verifier intentionally lives in the paper snapshot.
 
 ## License
 

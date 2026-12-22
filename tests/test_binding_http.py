@@ -27,8 +27,10 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
     executable=(Path(os.environ['SystemRoot'])/'System32/curl.exe') if os.name=='nt' else Path(shutil.which('curl') or '/usr/bin/curl')
     if not executable.is_file():pytest.skip('native curl fixture unavailable')
     binary=executable.read_bytes();digest=hashlib.sha256(binary).hexdigest()
+    reference=skill.rsplit('/',1)[0]+'/references/commands.md'
+    ref_uri='cli2mcp://product/sample/references/commands.md'
     doc=[b'# Original Skill']
-    monkeypatch.setattr(bindings,'fetch',lambda url,limit:{skill:doc[0],asset:binary}[url])
+    monkeypatch.setattr(bindings,'fetch',lambda url,limit:{skill:doc[0],reference:b'# Commands',asset:binary}[url])
     secret='opaque-test-owner'
     sock=socket.socket();sock.bind(('127.0.0.1',0))
     port=sock.getsockname()[1];origin=f'http://127.0.0.1:{port}'
@@ -68,14 +70,37 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
                     proposal=await first.call_tool('propose_cli_binding',{'request_id':rid,'mode':mode,**extra})
                     assert not proposal.isError
                     return rid
-                rid=await request_plan('existing')
+                assert (await post(action='submit',name='invalid',source=source,skill=skill)).status_code==303
+                invalid_id=list(store.data['requests'])[-1]
+                invalid=await first.call_tool('propose_cli_binding',dict(request_id=invalid_id,mode='existing',references=['../other.md']))
+                assert invalid.isError and store.request(invalid_id)['status']=='pending'
+                rid=await request_plan('existing',references=['references/commands.md'])
                 assert 'sample' not in await names(second)
                 assert (await post(action='approve',rid=rid)).status_code==303
                 async def read(c):return (await c.read_resource('cli2mcp://product/sample')).contents[0].text
                 assert 'sample' in await names(second) and await read(second)=='# Original Skill'
+                assert ref_uri in {str(r.uri) for r in (await second.list_resources()).resources}
+                assert (await second.read_resource(ref_uri)).contents[0].text=='# Commands'
                 result=await second.call_tool('sample',{'args':['--version']})
                 assert result.structuredContent['exit_code']==0 and 'Python' in result.structuredContent['stdout']
                 old=store.revision('sample')
+                # Capturing a downloaded document must not require reopening it to hash it.
+                original_hash=bindings.file_hash
+                def restore_only_hash(path):
+                    if path.name.startswith('reference-'):
+                        raise OSError('reference digest must be taken from staged bytes')
+                    return original_hash(path)
+                monkeypatch.setattr(bindings,'file_hash',restore_only_hash)
+                original_fetch=bindings.fetch
+                def unavailable(url,limit):
+                    if url==reference:raise OSError('Reference unavailable')
+                    return original_fetch(url,limit)
+                monkeypatch.setattr(bindings,'fetch',unavailable)
+                missing=await request_plan('existing',references=['references/commands.md'])
+                assert (await post(action='approve',rid=missing)).status_code==400
+                assert store.request(missing)['status']=='failed' and store.revision('sample')==old
+                assert (await first.read_resource(ref_uri)).contents[0].text=='# Commands'
+                monkeypatch.setattr(bindings,'fetch',original_fetch)
                 fail=await request_plan('release',asset=asset,sha256='0'*64)
                 assert (await post(action='approve',rid=fail)).status_code==400
                 assert store.revision('sample')==old and await read(first)=='# Original Skill'
@@ -91,9 +116,11 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
                 assert store.request(fresh)['base']==old and 'mode' not in store.request(fresh)
                 assert store.request(fail)['status']=='failed' and store.revision('sample')==old
                 doc[0]=b'# Updated Skill'
-                good=await request_plan('release',asset=asset,sha256=digest)
+                good=await request_plan('release',asset=asset,sha256=digest,references=['references/commands.md'])
                 assert (await post(action='approve',rid=good)).status_code==303
                 assert await read(first)=='# Updated Skill'
+                monkeypatch.setattr(bindings,'file_hash',original_hash)
+                assert ref_uri in {str(r.uri) for r in (await second.list_resources()).resources}
                 assert 'curl' in (await second.call_tool('sample',{'args':['--version']})).structuredContent['stdout']
                 assert (await post(action='remove',name='sample',revision=old)).status_code==400
                 manual=await request_plan('manual',reason='Only source build instructions available')
@@ -104,6 +131,7 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
         restored=build_binding_server(config,policy)
         try:
             assert 'sample' in {t.name for t in await restored.list_tools()}
+            assert list(await restored.read_resource(ref_uri))[0].content=='# Commands'
             record=restored.bindings.data['active']['sample']
             # A queued request must not switch programs after an owner update.
             lock=restored.bindings.gates.setdefault('sample',asyncio.Lock())
@@ -115,6 +143,7 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
             assert 'curl' in (await queued).structuredContent['stdout']
             assert 'sample' not in {t.name for t in await restored.list_tools()}
             assert 'cli2mcp://product/sample' not in {str(r.uri) for r in await restored.list_resources()}
+            assert ref_uri not in {str(r.uri) for r in await restored.list_resources()}
             assert Path(record['command']).is_file()
         finally:restored.bindings.writer.close()
     asyncio.run(exercise())

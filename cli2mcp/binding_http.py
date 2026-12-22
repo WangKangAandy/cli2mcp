@@ -82,6 +82,8 @@ def page(store,notice=''):
     chunks.append('<h2>配置请求</h2>')
     for rid,r in reversed(store.data['requests'].items()):
         chunks.append('<article><b>'+q(r['name'])+'</b> · '+q(r['status'])+'<pre>'+q(json.dumps(r,indent=2,ensure_ascii=False))+'</pre>')
+        if r['status']=='failed':
+            chunks.append(button('submit',{k:r[k] for k in ('name','source','skill')},'用相同来源重新发起'))
         if r['status']=='pending':
             chunks.append('<p>回到 Agent 对话：请调用 manage_clis 查看请求 <code>'+rid+'</code>，再用 propose_cli_binding 提交方案。</p>')
         if r['status']=='proposed':

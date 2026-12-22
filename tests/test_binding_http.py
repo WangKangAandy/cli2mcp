@@ -47,7 +47,7 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
                 for _ in range(100):
                     if server.started:break
                     await asyncio.sleep(.03)
-                owner=await stack.enter_async_context(httpx.AsyncClient(base_url=origin,auth=('owner',secret),trust_env=False))
+                owner=await stack.enter_async_context(httpx.AsyncClient(base_url=origin,auth=('owner',secret),trust_env=False,timeout=30))
                 async def client():
                     r,w,_=await stack.enter_async_context(streamable_http_client(origin+'/mcp'))
                     c=await stack.enter_async_context(ClientSession(r,w));await c.initialize();return c

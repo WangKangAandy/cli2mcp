@@ -244,13 +244,19 @@ class Bindings:
             data['active'][name]=dict(revision=rev,repo=r['repo'],source=r['source'],skill=r['skill'],asset=r['asset'],mode=r['mode'],
                                       command=str(cmd),sha256=bhash,skill_sha256=shash,probe_output=(result.stdout or result.stderr).strip()[:256])
             data['requests'][rid]['status']='bound'
+            self._supersede_open(data,name)
             self.commit(data);self.live={**self.live,name:endpoint};self.unavailable.pop(name,None)
+
+    @staticmethod
+    def _supersede_open(data,name):
+        for request in data['requests'].values():
+            if request['name']==name and request['status'] in {'pending','proposed'}:
+                request['status']='superseded'
 
     async def unbind(self,name,revision):
         async with self.lock:
             require(name in self.data['active'] and self.revision(name)==revision,'Stale binding')
             data=copy.deepcopy(self.data);del data['active'][name]
             # Invalidate pending revisions too (including initial-create ABA).
-            for r in data['requests'].values():
-                if r['name']==name and r['status'] in {'pending','proposed'}:r['status']='superseded'
+            self._supersede_open(data,name)
             self.commit(data);self.live={k:v for k,v in self.live.items() if k!=name};self.unavailable.pop(name,None)

@@ -141,7 +141,12 @@ def test_restart_rechecks_policy_skill_integrity_and_stale_requests(tmp_path,mon
         try:
             rid=await store.submit('tool',source,skill)
             await store.propose(rid,'existing')
+            competing=await store.submit('tool',source,skill)
+            await store.propose(competing,'existing')
+            pending=await store.submit('tool',source,skill)
             await store.approve(rid)
+            assert all(store.request(i)['status']=='superseded' for i in (competing,pending))
+            with pytest.raises(ValueError,match='Stale'):await store.approve(competing)
             queued=await store.submit('tool',source,skill)
             await store.propose(queued,'release',source+'/releases/download/v1/program','a'*64)
             revision=store.revision('tool')

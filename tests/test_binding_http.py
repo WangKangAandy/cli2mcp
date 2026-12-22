@@ -163,3 +163,32 @@ def test_restart_rechecks_policy_skill_integrity_and_stale_requests(tmp_path,mon
             assert not store.unavailable
         finally:store.close()
     asyncio.run(scenario())
+
+def test_restore_supersedes_only_obsolete_open_requests(tmp_path,monkeypatch):
+    from cli2mcp.bindings import Bindings
+    from cli2mcp.binding_http import page
+    config=tmp_path/'server.json';config.write_text('{"clis":[]}')
+    policy=tmp_path/'policy.json'
+    policy.write_text(json.dumps(dict(public_url='http://localhost:8080',state_dir='state',
+                                      admin_sha256='a'*64,existing={},release_repositories=[])))
+    state=tmp_path/'state';state.mkdir()
+    db=state/'bindings.json'
+    # Legacy publication did not invalidate competing requests based on the empty revision.
+    original=dict(name='demo',base='',repo='example/demo',source='https://github.com/example/demo',
+                  skill='https://raw.githubusercontent.com/example/demo/'+'1'*40+'/SKILL.md')
+    records={s:dict(original,status=s,mode='existing') for s in ('proposed','pending','failed')}
+    records['current']=dict(status='pending',name='other',base='')
+    active=dict(mode='existing',repo='example/demo',command=sys.executable,revision='2'*32,
+                sha256='a'*64,skill_sha256='b'*64,probe_output='demo')
+    db.write_text(json.dumps(dict(active={'demo':active},requests=records)))
+    cfg=load_config(config)
+    store=Bindings(cfg,policy)
+    try:
+        assert 'value="approve"' not in page(store)
+        statuses={k:r['status'] for k,r in json.loads(db.read_bytes())['requests'].items()}
+        assert statuses==dict(proposed='superseded',pending='superseded',failed='failed',current='pending')
+    finally:store.close()
+    def unexpected_commit(*args):
+        pytest.fail('a reconciled store must not be rewritten at startup')
+    monkeypatch.setattr(Bindings,'commit',unexpected_commit)
+    Bindings(cfg,policy).close()

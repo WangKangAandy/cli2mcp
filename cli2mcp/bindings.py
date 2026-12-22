@@ -141,6 +141,10 @@ class Bindings:
             try:self.live[name]=self.restore(name,record)
             except (OSError,ValueError) as exc:self.unavailable[name]=str(exc)
 
+        # Earlier releases left competing proposals open after publication.
+        if self._supersede_open(self.data,lambda r:r['base']!=self.revision(r['name'])):
+            self.commit(self.data)
+
     def close(self):
         self.writer.close()
 
@@ -244,19 +248,22 @@ class Bindings:
             data['active'][name]=dict(revision=rev,repo=r['repo'],source=r['source'],skill=r['skill'],asset=r['asset'],mode=r['mode'],
                                       command=str(cmd),sha256=bhash,skill_sha256=shash,probe_output=(result.stdout or result.stderr).strip()[:256])
             data['requests'][rid]['status']='bound'
-            self._supersede_open(data,name)
+            self._supersede_open(data,lambda r:r['name']==name)
             self.commit(data);self.live={**self.live,name:endpoint};self.unavailable.pop(name,None)
 
     @staticmethod
-    def _supersede_open(data,name):
+    def _supersede_open(data,obsolete):
+        changed=False
         for request in data['requests'].values():
-            if request['name']==name and request['status'] in {'pending','proposed'}:
+            if request['status'] in {'pending','proposed'} and obsolete(request):
                 request['status']='superseded'
+                changed=True
+        return changed
 
     async def unbind(self,name,revision):
         async with self.lock:
             require(name in self.data['active'] and self.revision(name)==revision,'Stale binding')
             data=copy.deepcopy(self.data);del data['active'][name]
             # Invalidate pending revisions too (including initial-create ABA).
-            self._supersede_open(data,name)
+            self._supersede_open(data,lambda r:r['name']==name)
             self.commit(data);self.live={k:v for k,v in self.live.items() if k!=name};self.unavailable.pop(name,None)

@@ -79,6 +79,17 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
                 fail=await request_plan('release',asset=asset,sha256='0'*64)
                 assert (await post(action='approve',rid=fail)).status_code==400
                 assert store.revision('sample')==old and await read(first)=='# Original Skill'
+                # The owner submits the actual retry form. It creates a request, not an install.
+                import re
+                from html import unescape
+                html=(await owner.get('/bindings')).text
+                retry=next(f for f in re.findall(r'<form[^>]*>(.*?)</form>',html,re.S) if '用相同来源重新发起' in f)
+                fields={k:unescape(v) for k,v in re.findall(r'name="([^"]+)" value="([^"]*)"',retry)}
+                assert (await post(**fields)).status_code==303
+                fresh=list(store.data['requests'])[-1]
+                assert fresh!=fail and store.request(fresh)['status']=='pending'
+                assert store.request(fresh)['base']==old and 'mode' not in store.request(fresh)
+                assert store.request(fail)['status']=='failed' and store.revision('sample')==old
                 doc[0]=b'# Updated Skill'
                 good=await request_plan('release',asset=asset,sha256=digest)
                 assert (await post(action='approve',rid=good)).status_code==303

@@ -146,6 +146,18 @@ def test_restart_rechecks_policy_skill_integrity_and_stale_requests(tmp_path,mon
             await store.propose(queued,'release',source+'/releases/download/v1/program','a'*64)
             revision=store.revision('tool')
         finally:store.close()
+        db=tmp_path/'s'/'bindings.json'
+        state=json.loads(db.read_bytes())
+        state['active']['broken']={}
+        db.write_text(json.dumps(state))
+        store=bindings.Bindings(cfg,policy)
+        try:
+            from cli2mcp.binding_http import page
+            assert 'tool' in store.live and 'broken' in store.unavailable
+            assert 'broken' in page(store)
+            await store.unbind('broken',store.revision('broken'))
+            assert 'tool' in store.live and 'broken' not in store.data['active']
+        finally:store.close()
         (tmp_path/'s'/revision/'SKILL.md').write_text('# changed')
         rules['release_repositories']=[];policy.write_text(json.dumps(rules))
         store=bindings.Bindings(cfg,policy)

@@ -231,13 +231,15 @@ class Bindings:
             doc=fetch(url,512*1024)
             require(doc.decode('utf-8').strip() and b'\0' not in doc,'Skill must be nonempty UTF-8 Markdown')
             path.write_bytes(doc)
+            return hashlib.sha256(doc).hexdigest()
 
         skill=folder/'SKILL.md'
-        snapshot(r['skill'],skill)
+        skill_hash=snapshot(r['skill'],skill)
         references={}
+        reference_hashes={}
         for i,key in enumerate(sorted(r.get('references',[]))):
             path=folder/f'reference-{i}.md'
-            snapshot(check_skill(r['skill'].rsplit('/',1)[0]+'/'+key),path)
+            reference_hashes[key]=snapshot(check_skill(r['skill'].rsplit('/',1)[0]+'/'+key),path)
             references[key]=path
         if r['mode']=='existing':
             command=self.existing[r['repo'].lower()]
@@ -247,7 +249,7 @@ class Bindings:
             signatures={'Windows':(b'MZ',),'Linux':(b'\x7fELF',),'Darwin':(bytes.fromhex('cffaedfe'),bytes.fromhex('cafebabe'))}
             require(blob.startswith(signatures.get(platform.system(),())), 'Expected a native standalone binary for the server OS; archives and scripts require manual provisioning')
             command=folder/('cli.exe' if os.name=='nt' else 'cli');command.write_bytes(blob);command.chmod(0o700)
-        return command,skill,file_hash(command),file_hash(skill),references
+        return command,skill,file_hash(command),skill_hash,references,reference_hashes
 
     async def approve(self,rid):
         async with self.lock:
@@ -255,7 +257,7 @@ class Bindings:
             require(r['status']=='proposed' and r['base']==self.revision(name),'Stale or unapproved plan')
             rev=uuid.uuid4().hex;data=copy.deepcopy(self.data)
             try:
-                cmd,skill,bhash,shash,references=await asyncio.to_thread(self.prepare,r,rev)
+                cmd,skill,bhash,shash,references,reference_hashes=await asyncio.to_thread(self.prepare,r,rev)
                 require(cmd.suffix.lower() not in {'.cmd','.bat'},'Batch wrappers require manual provisioning')
                 result=await ProcessRunner(10,4096).run(str(cmd),['--version'],cwd=self.root/rev)
                 require(result.exit_code==0 and not result.timed_out,'CLI --version failed; check OS, architecture, dependencies and execution permissions')
@@ -263,7 +265,7 @@ class Bindings:
             except (OSError,ValueError) as exc:
                 data['requests'][rid].update(status='failed',error=str(exc)[:400]);self.commit(data);raise
             data['active'][name]=dict(revision=rev,repo=r['repo'],source=r['source'],skill=r['skill'],asset=r['asset'],mode=r['mode'],
-                                      reference_hashes={k:file_hash(p) for k,p in references.items()},
+                                      reference_hashes=reference_hashes,
                                       command=str(cmd),sha256=bhash,skill_sha256=shash,probe_output=(result.stdout or result.stderr).strip()[:256])
             data['requests'][rid]['status']='bound'
             self.commit(data);self.live={**self.live,name:endpoint};self.unavailable.pop(name,None)

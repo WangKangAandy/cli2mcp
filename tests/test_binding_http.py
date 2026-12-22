@@ -84,6 +84,13 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
                 result=await second.call_tool('sample',{'args':['--version']})
                 assert result.structuredContent['exit_code']==0 and 'Python' in result.structuredContent['stdout']
                 old=store.revision('sample')
+                # Capturing a downloaded document must not require reopening it to hash it.
+                original_hash=bindings.file_hash
+                def restore_only_hash(path):
+                    if path.name.startswith('reference-'):
+                        raise OSError('reference digest must be taken from staged bytes')
+                    return original_hash(path)
+                monkeypatch.setattr(bindings,'file_hash',restore_only_hash)
                 original_fetch=bindings.fetch
                 def unavailable(url,limit):
                     if url==reference:raise OSError('Reference unavailable')
@@ -91,7 +98,7 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
                 monkeypatch.setattr(bindings,'fetch',unavailable)
                 missing=await request_plan('existing',references=['references/commands.md'])
                 assert (await post(action='approve',rid=missing)).status_code==400
-                assert store.revision('sample')==old
+                assert store.request(missing)['status']=='failed' and store.revision('sample')==old
                 assert (await first.read_resource(ref_uri)).contents[0].text=='# Commands'
                 monkeypatch.setattr(bindings,'fetch',original_fetch)
                 fail=await request_plan('release',asset=asset,sha256='0'*64)
@@ -101,6 +108,7 @@ def test_owner_agent_and_two_http_clients(tmp_path,monkeypatch):
                 good=await request_plan('release',asset=asset,sha256=digest,references=['references/commands.md'])
                 assert (await post(action='approve',rid=good)).status_code==303
                 assert await read(first)=='# Updated Skill'
+                monkeypatch.setattr(bindings,'file_hash',original_hash)
                 assert ref_uri in {str(r.uri) for r in (await second.list_resources()).resources}
                 assert 'curl' in (await second.call_tool('sample',{'args':['--version']})).structuredContent['stdout']
                 assert (await post(action='remove',name='sample',revision=old)).status_code==400

@@ -41,3 +41,5 @@ GitHub 文档链接优先通过官方 Contents API 请求原始字节；遇到�
 existing 模式复用受信任路径而不复制程序：外部升级可能改变后续执行的文件，恢复时重新核对哈希；release 模式使用独立版本目录。SHA256 要由所有者对照发布方提供的值核实，不证明程序本身安全。启动探针会以服务账户执行程序并继承服务环境。动态模式不提供任意 env、prefix_args 或自选 cwd；需要这些的 CLI 使用静态 YAML。
 
 默认 loopback。多设备部署时将 `public_url` 设为代理的外部 HTTPS **origin**，由代理保护业务 MCP 入口；代理同时转发 `/bindings` 并保留 Authorization 和浏览器 Origin，不要公开未保护的业务端点。管理页有独立 Basic 认证及 POST Origin 校验；旧配置模式没有这个管理入口。业务客户端持请求 ID 只能看提案信息、提交建议，不能批准、删除或获得管理密码。网页不自动唤醒已经结束的 Agent 会话。
+
+可选的提案字段 `references` 是相对根 Skill 所在目录的 Markdown 路径列表，例如 `["references/commands.md"]`。每项沿用根文档的仓库和固定提交，最多 8 项、每项 512 KiB；只抓取显式列出的文档。所有者在确认页查看清单。客户端通过 resources/list 和 resources/read 发现和读取引用。任一引用获取或验证失败都不发布本次候选，重启时一并核验已保存的引用摘要。

@@ -16,6 +16,11 @@ class ConfigError(ValueError):
 _TOOL_NAME_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 
+def valid_resource_key(key):
+    return (isinstance(key,str) and re.fullmatch(r'[A-Za-z0-9._/-]+',key) is not None
+            and all(part not in {'','.','..'} for part in key.split('/')))
+
+
 def _number(value, label, integer=False):
     if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
         raise ConfigError(f'{label} must be a finite number')
@@ -170,8 +175,7 @@ def load_config(path: str | Path) -> AppConfig:
 
         resources = {}
         for key,value in _as_mapping(skill_raw.get('resources'),'skill.resources').items():
-            if (not isinstance(key,str) or not re.fullmatch(r'[A-Za-z0-9._/-]+',key)
-                    or any(part in {'','.','..'} for part in key.split('/'))):
+            if not valid_resource_key(key):
                 raise ConfigError('skill.resources keys must be explicit relative URI paths')
             if not isinstance(value,str) or not value:
                 raise ConfigError('skill.resources values must be local file paths')

@@ -47,11 +47,12 @@ class LiveMCP(FastMCP):
     async def list_resources(self):
         resources=await super().list_resources()
         for name,endpoint in self.bindings.live.items():
-            resources.extend(r for r in await endpoint.list_resources() if str(r.uri)=='cli2mcp://product/'+name)
+            root='cli2mcp://product/'+name
+            resources.extend(r for r in await endpoint.list_resources() if str(r.uri)==root or str(r.uri).startswith(root+'/'))
         return resources
 
     async def read_resource(self,uri):
-        endpoint=self.bindings.live.get(str(uri).removeprefix('cli2mcp://product/'))
+        endpoint=self.bindings.live.get(str(uri).removeprefix('cli2mcp://product/').split('/',1)[0])
         if endpoint and str(uri).startswith('cli2mcp://product/'):
             return await endpoint.read_resource(uri)
         return await super().read_resource(uri)
@@ -103,9 +104,9 @@ def build_binding_server(config,policy):
         return store.info(request_id)
 
     @server.tool()
-    async def propose_cli_binding(request_id:str,mode:str,asset:str='',sha256:str='',reason:str='')->dict[str,Any]:
-        """Propose existing, release or manual. Inspect request and server OS/architecture first. For release use the versioned standalone binary and publisher SHA256. For manual explain the missing requirement. Only the owner page can apply a proposal."""
-        return await store.propose(request_id,mode,asset,sha256,reason)
+    async def propose_cli_binding(request_id:str,mode:str,asset:str='',sha256:str='',reason:str='',references:list[str]|None=None)->dict[str,Any]:
+        """Propose existing, release or manual. Inspect request and server OS/architecture first. For release use the versioned standalone binary and publisher SHA256. For manual explain the missing requirement. Optional references are explicit Markdown paths relative to the pinned Skill, e.g. references/commands.md. Only the owner page can apply a proposal."""
+        return await store.propose(request_id,mode,asset,sha256,reason,references)
 
     @server.custom_route('/bindings',methods=['GET','POST'])
     async def owner(request):

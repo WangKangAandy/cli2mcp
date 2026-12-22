@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.error import HTTPError, URLError
 
-from .config import AppConfig, CLIConfig
+from .config import AppConfig, CLIConfig, valid_resource_key
 from .runner import ProcessRunner
 from .server import build_server
 
@@ -152,12 +152,19 @@ class Bindings:
             require(record['repo'].lower() in self.trusted and command.resolve().is_relative_to(self.root),'Release no longer approved')
         skill=self.root/record['revision']/'SKILL.md'
         require(file_hash(command)==record['sha256'] and file_hash(skill)==record['skill_sha256'],'Persisted executable or Skill no longer matches verified bytes')
-        return self.endpoint(name,command,skill)
+        references={}
+        hashes=record.get('reference_hashes',{})
+        require(isinstance(hashes,dict) and len(hashes)<=8,'Invalid saved Skill references')
+        for i,(key,digest) in enumerate(sorted(hashes.items())):
+            path=skill.parent/f'reference-{i}.md'
+            require(valid_resource_key(key) and file_hash(path)==digest,'Persisted Skill reference no longer matches verified bytes')
+            references[key]=path
+        return self.endpoint(name,command,skill,references)
 
-    def endpoint(self,name,command,skill):
+    def endpoint(self,name,command,skill,references):
         cwd=self.root/'work'/name
         cwd.mkdir(parents=True,exist_ok=True)
-        cli=CLIConfig(name,str(command),name,cwd=cwd,product_skill=skill)
+        cli=CLIConfig(name,str(command),name,cwd=cwd,product_skill=skill,skill_resources=references)
         return build_server(AppConfig(self.config.server,(cli,),self.config.source_path))
 
     def commit(self,data):
@@ -192,10 +199,15 @@ class Bindings:
                           release_allowed=repo in self.trusted,probe=['--version'])
         return result
 
-    async def propose(self,rid,mode,asset='',sha256='',reason=''):
+    async def propose(self,rid,mode,asset='',sha256='',reason='',references=None):
         async with self.lock:
             r=self.request(rid);require(r['status']=='pending','Request already has a proposal; create a new request')
             repo=r['repo'].lower()
+            references=[] if references is None else references
+            require(isinstance(references,list) and len(references)<=8 and
+                    all(valid_resource_key(k) and len(k)<=256 and k.endswith('.md') for k in references)
+                    and len(set(references))==len(references), 'Expected at most eight distinct relative Markdown paths')
+            require(mode!='manual' or not references,'Manual proposals cannot publish documents')
             if mode=='release':
                 require(repo in self.trusted and source_repo(asset).lower()==repo and '/releases/download/' in asset
                         and not asset.endswith('/') and SHA.fullmatch(sha256),'Release must match trusted repository, versioned asset and SHA256')
@@ -206,7 +218,7 @@ class Bindings:
                 require(mode=='manual' and 0<len(reason.strip())<=500,'Unsupported plan; provide a short manual-resolution reason')
             data=copy.deepcopy(self.data)
             data['requests'][rid].update(mode=mode,asset=asset if mode=='release' else '',sha256=sha256.lower() if mode=='release' else '',
-                                        reason=reason[:500],status='manual' if mode=='manual' else 'proposed')
+                                        references=sorted(references),reason=reason[:500],status='manual' if mode=='manual' else 'proposed')
             self.commit(data)
             return self.info(rid)
 
@@ -215,9 +227,18 @@ class Bindings:
         require((r['mode']=='release' and repo in self.trusted) or
                 (r['mode']=='existing' and repo in self.existing),'Source is no longer approved by deployment policy')
         folder=self.root/rev;folder.mkdir()
-        doc=fetch(r['skill'],512*1024)
-        require(doc.decode('utf-8').strip() and b'\0' not in doc,'Skill must be nonempty UTF-8 Markdown')
-        skill=folder/'SKILL.md';skill.write_bytes(doc)
+        def snapshot(url,path):
+            doc=fetch(url,512*1024)
+            require(doc.decode('utf-8').strip() and b'\0' not in doc,'Skill must be nonempty UTF-8 Markdown')
+            path.write_bytes(doc)
+
+        skill=folder/'SKILL.md'
+        snapshot(r['skill'],skill)
+        references={}
+        for i,key in enumerate(sorted(r.get('references',[]))):
+            path=folder/f'reference-{i}.md'
+            snapshot(check_skill(r['skill'].rsplit('/',1)[0]+'/'+key),path)
+            references[key]=path
         if r['mode']=='existing':
             command=self.existing[r['repo'].lower()]
         else:
@@ -226,7 +247,7 @@ class Bindings:
             signatures={'Windows':(b'MZ',),'Linux':(b'\x7fELF',),'Darwin':(bytes.fromhex('cffaedfe'),bytes.fromhex('cafebabe'))}
             require(blob.startswith(signatures.get(platform.system(),())), 'Expected a native standalone binary for the server OS; archives and scripts require manual provisioning')
             command=folder/('cli.exe' if os.name=='nt' else 'cli');command.write_bytes(blob);command.chmod(0o700)
-        return command,skill,file_hash(command),file_hash(skill)
+        return command,skill,file_hash(command),file_hash(skill),references
 
     async def approve(self,rid):
         async with self.lock:
@@ -234,14 +255,15 @@ class Bindings:
             require(r['status']=='proposed' and r['base']==self.revision(name),'Stale or unapproved plan')
             rev=uuid.uuid4().hex;data=copy.deepcopy(self.data)
             try:
-                cmd,skill,bhash,shash=await asyncio.to_thread(self.prepare,r,rev)
+                cmd,skill,bhash,shash,references=await asyncio.to_thread(self.prepare,r,rev)
                 require(cmd.suffix.lower() not in {'.cmd','.bat'},'Batch wrappers require manual provisioning')
                 result=await ProcessRunner(10,4096).run(str(cmd),['--version'],cwd=self.root/rev)
                 require(result.exit_code==0 and not result.timed_out,'CLI --version failed; check OS, architecture, dependencies and execution permissions')
-                endpoint=self.endpoint(name,cmd,skill)
+                endpoint=self.endpoint(name,cmd,skill,references)
             except (OSError,ValueError) as exc:
                 data['requests'][rid].update(status='failed',error=str(exc)[:400]);self.commit(data);raise
             data['active'][name]=dict(revision=rev,repo=r['repo'],source=r['source'],skill=r['skill'],asset=r['asset'],mode=r['mode'],
+                                      reference_hashes={k:file_hash(p) for k,p in references.items()},
                                       command=str(cmd),sha256=bhash,skill_sha256=shash,probe_output=(result.stdout or result.stderr).strip()[:256])
             data['requests'][rid]['status']='bound'
             self.commit(data);self.live={**self.live,name:endpoint};self.unavailable.pop(name,None)

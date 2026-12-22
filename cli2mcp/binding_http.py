@@ -74,7 +74,10 @@ def page(store,notice=''):
             '<h2>当前绑定</h2>']
     if not store.data['active']:chunks.append('<p>尚未绑定 CLI。</p>')
     for name,r in store.data['active'].items():
-        if name in store.unavailable:chunks.append('<p>已停用：'+q(store.unavailable[name])+'</p>')
+        if name in store.unavailable:
+            chunks.append('<article><b>'+q(name)+'</b> · 已停用：'+q(store.unavailable[name])+
+                          button('remove',{'name':name,'revision':store.revision(name)},'解除绑定')+'</article>')
+            continue
         chunks.append(f'<article><b>{q(name)}</b> · {q(r["repo"])} · {q(r["probe_output"])}'
                       '<p>此处显示上次验证结果；业务登录状态未检测。</p><details><summary>版本与来源</summary><pre>'+
                       q(json.dumps(r,indent=2,ensure_ascii=False))+'</pre></details>'+
@@ -126,7 +129,7 @@ def build_binding_server(config,policy):
             async for chunk in request.stream():
                 if len(buf)+len(chunk)>8192:return PlainTextResponse('Form too large',413,headers=headers)
                 buf.extend(chunk)
-            form=parse_qs(buf.decode(),strict_parsing=True,max_num_fields=8)
+            form=parse_qs(buf.decode(),strict_parsing=True,keep_blank_values=True,max_num_fields=8)
             f=lambda k:form[k][0]
             if f('action')=='submit':await store.submit(f('name'),f('source'),f('skill'))
             elif f('action')=='approve':await store.approve(f('rid'))

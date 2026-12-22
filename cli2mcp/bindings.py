@@ -129,6 +129,9 @@ class Bindings:
     def _load_state(self):
         self.db=self.root/'bindings.json'
         self.data=json.loads(self.db.read_text(encoding='utf8')) if self.db.exists() else {'requests':{},'active':{}}
+        require(isinstance(self.data,dict) and
+                all(isinstance(self.data.get(k),dict) for k in ('active','requests')),
+                'Invalid binding state: expected active and requests mappings')
         static_names={v.casefold() for c in self.config.clis for v in (c.name,c.tool_name)}
         self.reserved=RESERVED|static_names
         require(not RESERVED.intersection(static_names), 'Static CLI conflicts with setup tool')
@@ -145,6 +148,11 @@ class Bindings:
         self.writer.close()
 
     def restore(self,name,record):
+        required=('mode','command','repo','revision','sha256','skill_sha256','probe_output')
+        require(isinstance(record,dict) and all(isinstance(record.get(k),str) for k in required),
+                'Invalid binding record: missing or mistyped fields')
+        require(NAME.fullmatch(name) and re.fullmatch('[a-f0-9]{32}',record['revision']) and
+                record['mode'] in {'existing','release'},'Invalid binding identity or mode')
         command=Path(record['command'])
         if record['mode']=='existing':
             require(command==self.existing.get(record['repo'].lower()),'Existing executable no longer approved by policy')
@@ -172,7 +180,9 @@ class Bindings:
         return self.data['requests'][rid]
 
     def revision(self,name):
-        return self.data['active'].get(name,{}).get('revision','')
+        record=self.data['active'].get(name)
+        revision=record.get('revision') if isinstance(record,dict) else None
+        return revision if isinstance(revision,str) else ''
 
     async def submit(self,name,source,skill):
         require(NAME.fullmatch(name) and name not in self.reserved,'Invalid or reserved tool name')
